@@ -85,9 +85,10 @@ pipeline {
             echo "FAILURE: build ${env.BUILD_NUMBER} failed. Check the first red stage in this log."
         }
         always {
-            // Untag old builds (the running one is refused by Docker and stays), then prune.
+            // Remove old builds but keep the image the container is running, then prune.
             sh '''
-                docker images $APP --format '{{.Repository}}:{{.Tag}}' | xargs -r docker rmi || true
+                running=$(docker inspect -f '{{.Config.Image}}' $APP 2>/dev/null || true)
+                docker images $APP --format '{{.Repository}}:{{.Tag}}' | grep -vxF "$running" | xargs -r docker rmi
                 docker image prune -f
             '''
         }
