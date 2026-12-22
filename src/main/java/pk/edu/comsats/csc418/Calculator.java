@@ -20,4 +20,11 @@ public class Calculator {
         }
         return a / b;
     }
+
+    /** Personal formula for N = 116: score(x) = x * K + C. */
+    public long score(int x) {
+        final int k = 10; // (116 mod 9) + 2
+        final int c = 12; // 116 mod 13
+        return (long) x * k + c; // long, so large x cannot overflow
+    }
 }
