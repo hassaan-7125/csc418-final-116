@@ -33,4 +33,24 @@ class CalculatorTest {
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
     }
+
+    @Test
+    void scoreOfZeroIsTheConstant() {
+        assertEquals(12, calc.score(0));
+    }
+
+    @Test
+    void scoreOfPositiveNumber() {
+        assertEquals(62, calc.score(5));
+    }
+
+    @Test
+    void scoreOfNegativeNumber() {
+        assertEquals(-18, calc.score(-3));
+    }
+
+    @Test
+    void scoreOfLargeNumberDoesNotOverflow() {
+        assertEquals(10_000_000_012L, calc.score(1_000_000_000));
+    }
 }
